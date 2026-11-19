@@ -312,6 +312,22 @@ const mapSection = {
       validation: (Rule) =>
         Rule.custom((title, context) => ((context.parent as any)?.mapEmbedUrl && !title ? 'Describe the map for screen readers' : true)),
     }),
+    defineField({
+      name: 'layout',
+      title: 'Layout',
+      description: 'Full width: the map alone, edge to edge (heading, intro and address are not shown). Beside text: the map next to the heading and address.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Beside text', value: 'beside' },
+          { title: 'Full width', value: 'full' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'beside',
+      hidden: ({ parent }) => !parent?.mapEmbedUrl,
+    }),
   ],
   preview: {
     select: { heading: 'heading', address: 'address' },
