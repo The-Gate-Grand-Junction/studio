@@ -342,8 +342,9 @@ const donationSection = {
   name: 'donationSection',
   title: 'Donation',
   fields: [
+    defineField({ name: 'eyebrow', title: 'Small label above the heading', description: 'e.g. "Give". Placed first on a page, this section is the page heading, with the form beside it.', type: 'string' }),
     defineField({ name: 'heading', title: 'Section Heading', description: 'Blank shows "Support our work"', type: 'string' }),
-    defineField({ name: 'intro', title: 'Intro Text', description: 'What a gift makes possible', type: 'text', rows: 3 }),
+    defineField({ name: 'intro', title: 'Intro Text', description: 'What a gift makes possible. Keep it short so the form stays near the top on phones.', type: 'text', rows: 3 }),
     defineField({
       name: 'amounts',
       title: 'Suggested amounts (dollars)',
@@ -358,6 +359,22 @@ const donationSection = {
     defineField({ name: 'buttonLabel', title: 'Button label', description: 'Blank shows "Give $50" (or "Give $50 monthly")', type: 'string' }),
     defineField({ name: 'note', title: 'Small print', description: 'e.g. "Gifts are tax-deductible to the extent allowed by law."', type: 'string' }),
     defineField({ name: 'thankYouMessage', title: 'Thank-you message', description: 'Shown when the donor comes back from paying. Blank shows a thank-you and says a receipt is on its way.', type: 'text', rows: 2 }),
+    defineField({ name: 'otherWaysHeading', title: 'Other ways to give: heading', description: 'Blank shows "Other ways to give"', type: 'string' }),
+    defineField({
+      name: 'otherWays',
+      title: 'Other ways to give',
+      description: 'By check, in person, and so on. Leave empty to hide.',
+      type: 'array',
+      of: [{
+        type: 'object',
+        name: 'giftMethod',
+        fields: [
+          defineField({ name: 'title', title: 'Way to give', description: 'e.g. "By check"', type: 'string', validation: (Rule) => Rule.required() }),
+          defineField({ name: 'details', title: 'Details', description: 'Who to make it out to, where to send it', type: 'text', rows: 3 }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'details' } },
+      }],
+    }),
   ],
   preview: {
     select: { heading: 'heading' },
