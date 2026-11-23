@@ -269,7 +269,7 @@ const teamSection = {
         fields: [
           defineField({ name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() }),
           defineField({ name: 'role', title: 'Role', type: 'string' }),
-          defineField({ name: 'bio', title: 'Short Bio', type: 'text', rows: 3 }),
+          defineField({ name: 'bio', title: 'Bio', description: 'In their own words. Leave a blank line between paragraphs. Any bio switches the section to one person per row, photo beside the bio.', type: 'text', rows: 10 }),
           imageWithAlt('photo', 'Photo', 'A square headshot works best. Initials are shown without one.'),
           defineField({ name: 'email', title: 'Email', description: 'Optional: shows an "Email <first name>" link', type: 'email' }),
         ],
