@@ -66,6 +66,14 @@ export default defineType({
     defineField({ name: 'ctaSubtext', title: 'Footer call to action: text', type: 'string', group: 'buttons' }),
     defineField({ name: 'ctaFooterLabel', title: 'Footer call to action: button text', description: 'Blank uses the header button.', type: 'string', group: 'buttons' }),
     defineField({ name: 'ctaFooterUrl', title: 'Footer call to action: button goes to', description: `Blank uses the header button. ${LINK_HELP}`, type: 'string', group: 'buttons', validation: linkRule }),
+    defineField({
+      name: 'legalNotice',
+      title: 'Legal line',
+      description: "Shown on every page at the bottom of the footer: the nonprofit's legal name and EIN. Google for Nonprofits looks for these to link the site to the organization. Blank hides it.",
+      type: 'text',
+      rows: 2,
+      group: 'buttons',
+    }),
     defineField({ name: 'copyrightText', title: 'Copyright line', description: 'Blank shows "© <year> <business name>. All rights reserved."', type: 'string', group: 'buttons' }),
 
     defineField({ name: 'contactPhone', title: 'Phone', type: 'string', group: 'contact' }),

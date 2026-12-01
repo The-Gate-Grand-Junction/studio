@@ -194,6 +194,7 @@ const contactSection = {
     defineField({ name: 'showPhone', title: 'Show Phone Number', type: 'boolean' }),
     defineField({ name: 'responseTime', title: 'Response Time Note', type: 'string' }),
     defineField({ name: 'address', title: 'Physical Address', description: 'Shown under Phone. One line per line of the address.', type: 'text', rows: 3 }),
+    defineField({ name: 'addressNote', title: 'Line under the address', description: 'Optional, e.g. the legal name of the organization at this address. Not part of the directions link.', type: 'string' }),
     defineField({ name: 'hours', title: 'Business Hours', description: 'One line per day or range, e.g. "Mon–Fri 8am–5pm"', type: 'text', rows: 3 }),
   ],
   preview: {
