@@ -6,6 +6,17 @@
   # The first Studio build ran out of memory at Node's default heap size
   NODE_OPTIONS = "--max-old-space-size=4096"
 
+# The Studio is the CMS sign-in: never framed by another site (clickjacking),
+# no content-type guessing. Only frame-ancestors is set in the CSP: a full
+# policy would have to list every Sanity service the Studio talks to.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
 # Studio is a single-page app
 [[redirects]]
   from = "/*"
