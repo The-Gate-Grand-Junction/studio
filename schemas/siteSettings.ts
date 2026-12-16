@@ -59,6 +59,14 @@ export default defineType({
       options: { hotspot: true },
       group: 'brand',
     }),
+    defineField({
+      name: 'shareImage',
+      title: 'Default share image',
+      description: 'Shown when a link to the site is shared on Facebook, in a text or in an email, on any page without its own Share image. Cropped to 1200×630 around the hotspot. Blank uses the built-in image (the logo on black).',
+      type: 'image',
+      options: { hotspot: true },
+      group: 'brand',
+    }),
 
     defineField({ name: 'ctaLabel', title: 'Header button text', description: 'e.g. "Get a quote". Blank hides the button.', type: 'string', group: 'buttons' }),
     defineField({ name: 'ctaUrl', title: 'Header button goes to', description: LINK_HELP, type: 'string', group: 'buttons', validation: linkRule }),
